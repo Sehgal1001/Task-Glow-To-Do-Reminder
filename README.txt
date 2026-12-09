@@ -8,7 +8,7 @@ Capture your tasks, set reminders, and keep your momentum glowing!
 
 ## 🌐 Live Demo
 
-**[🚀 Open Task Glow](https://sehgal1001.github.io/Task-Glow-To-Do-Reminder/)**
+**[🚀 Open Task Glow](https://sehgal1001.github.io/Task-Glow-To-Do-Reminder/)
 
 ## ✨ Features
 
