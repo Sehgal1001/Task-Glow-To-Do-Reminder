@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101025" />
+  <title>TaskGlow — To‑Do & Reminders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700;800&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="ambient ambient-three"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>Task<span class="brand-accent">Glow</span></span></a>
+      <div class="top-actions">
+        <span class="date-label" id="todayLabel"></span>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">☼</button>
+        <button class="icon-btn" id="notifyToggle" aria-label="Enable notifications" title="Enable browser notifications">♧</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">YOUR DAY, YOUR WAY</p>
+          <h1>Make space for<br><span class="gradient-text">what matters.</span></h1>
+          <p class="hero-copy">A little clarity goes a long way. Capture tasks, set reminders, and keep your momentum glowing.</p>
+        </div>
+        <div class="hero-orb"><div class="orb-ring"></div><span>✧</span></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">✦</span><div><strong id="totalCount">0</strong><small>Total tasks</small></div></article>
+        <article class="stat-card"><span class="stat-icon cyan">◷</span><div><strong id="todayCount">0</strong><small>Due today</small></div></article>
+        <article class="stat-card"><span class="stat-icon pink">✓</span><div><strong id="doneCount">0</strong><small>Completed</small></div></article>
+        <article class="stat-card"><span class="stat-icon orange">!</span><div><strong id="overdueCount">0</strong><small>Overdue</small></div></article>
+      </section>
+
+      <section class="workspace">
+        <div class="main-column">
+          <section class="panel composer">
+            <div class="section-heading"><div><p class="eyebrow">GET IT OUT OF YOUR HEAD</p><h2>Create a task</h2></div><span class="sparkle">✧</span></div>
+            <form id="taskForm">
+              <label class="field-label" for="taskTitle">What needs doing?</label>
+              <input id="taskTitle" class="text-input" maxlength="120" placeholder="e.g. Finish the portfolio homepage" required />
+              <label class="field-label" for="taskNotes">A few details <span class="muted">(optional)</span></label>
+              <textarea id="taskNotes" class="text-input notes-input" rows="2" placeholder="Add a note, link, or little reminder..."></textarea>
+              <div class="form-grid">
+                <div><label class="field-label" for="taskDate">Date</label><input id="taskDate" class="text-input" type="date" /></div>
+                <div><label class="field-label" for="taskTime">Time</label><input id="taskTime" class="text-input" type="time" /></div>
+                <div><label class="field-label" for="taskPriority">Priority</label><select id="taskPriority" class="text-input"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+                <div><label class="field-label" for="taskCategory">Category</label><select id="taskCategory" class="text-input"><option>Personal</option><option>Work</option><option>Study</option><option>Health</option><option>Other</option></select></div>
+              </div>
+              <div class="form-footer">
+                <label class="check-label"><input type="checkbox" id="taskReminder" checked><span class="checkmark"></span> Notify me at this time</label>
+                <button class="primary-btn" type="submit">＋ Add task</button>
+              </div>
+              <p class="hint" id="formHint">Tip: allow notifications using the bell icon for desktop alerts.</p>
+            </form>
+          </section>
+
+          <section class="panel task-panel">
+            <div class="task-toolbar">
+              <div><p class="eyebrow">YOUR PERSONAL SPACE</p><h2>Your tasks <span class="count-pill" id="visibleCount">0</span></h2></div>
+              <div class="view-tabs" role="group" aria-label="Filter tasks">
+                <button class="tab active" data-filter="all">All</button><button class="tab" data-filter="active">Active</button><button class="tab" data-filter="completed">Done</button>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Search tasks..." /></div>
+              <select id="sortSelect" class="sort-select" aria-label="Sort tasks"><option value="created">Newest</option><option value="dateAsc">Due date ↑</option><option value="dateDesc">Due date ↓</option><option value="priority">Priority</option><option value="alphabetical">A–Z</option></select>
+            </div>
+            <div id="taskList" class="task-list"></div>
+            <div id="emptyState" class="empty-state"><div class="empty-illustration">✧</div><h3>Your next great thing starts here.</h3><p>Add a task above and watch your list take shape.</p></div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <section class="panel focus-card">
+            <p class="eyebrow">A MOMENT TO FOCUS</p><h2>Small steps.<br><span class="gradient-text">Big energy.</span></h2>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <div class="progress-caption"><span id="progressText">0% completed</span><span id="progressFraction">0 / 0</span></div>
+            <div class="quote">“You don't have to see the whole staircase, just take the first step.”</div>
+          </section>
+          <section class="panel settings-card">
+            <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Appearance</h2></div><span>✿</span></div>
+            <label class="field-label" for="fontSelect">Writing font</label>
+            <select id="fontSelect" class="text-input">
+              <option value="DM Sans">DM Sans</option><option value="Inter">Inter</option><option value="Poppins">Poppins</option><option value="Montserrat">Montserrat</option><option value="Nunito">Nunito</option><option value="Open Sans">Open Sans</option><option value="Roboto">Roboto</option><option value="Lato">Lato</option><option value="Ubuntu">Ubuntu</option><option value="Space Grotesk">Space Grotesk</option><option value="Oswald">Oswald</option><option value="Playfair Display">Playfair Display</option><option value="Merriweather">Merriweather</option><option value="Fira Code">Fira Code</option><option value="DM Mono">DM Mono</option>
+            </select>
+            <label class="field-label" for="accentSelect">Color mood</label>
+            <select id="accentSelect" class="text-input"><option value="aurora">Aurora glow</option><option value="sunset">Sunset pop</option><option value="ocean">Ocean dream</option><option value="candy">Candy burst</option><option value="forest">Forest neon</option></select>
+            <div class="setting-line"><div><strong>Sound alerts</strong><small>Play a soft tone for reminders</small></div><label class="switch"><input type="checkbox" id="soundToggle" checked><span></span></label></div>
+            <div class="setting-line"><div><strong>Show completed</strong><small>Keep finished tasks visible</small></div><label class="switch"><input type="checkbox" id="showCompletedToggle" checked><span></span></label></div>
+            <button class="outline-btn" id="exportBtn">↓ Export tasks as JSON</button>
+            <button class="text-btn" id="clearCompletedBtn">Clear completed tasks</button>
+          </section>
+          <section class="panel reminder-card"><div class="reminder-icon">◷</div><div><strong>Reminder tip</strong><p>Keep this tab open to receive scheduled reminders. Browser permission is required for desktop notifications.</p></div></section>
+        </aside>
+      </section>
+    </main>
+    <footer>Made for your next little win <span>✦</span> <small>Your tasks are saved in this browser.</small></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
